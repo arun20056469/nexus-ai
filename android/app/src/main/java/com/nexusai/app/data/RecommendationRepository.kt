@@ -53,14 +53,18 @@ class RecommendationRepository(context: Context) {
         difficulty: String,
         limit: Int = 10,
     ): FeedResult {
+        val dismissed = prefs.dismissedIds
         val fallback = SampleData.recommend(
             packageName = packageName,
             domains = domains,
             difficulty = difficulty,
-            limit = limit,
-        )
+            limit = limit + dismissed.size,
+        ).filterNot { it.id in dismissed }.take(limit).ifEmpty {
+            SampleData.recommend(packageName = packageName, domains = domains, difficulty = difficulty, limit = limit)
+        }
+
         if (prefs.apiBaseUrl.isBlank()) {
-            return FeedResult(fallback, true, "offline")
+            return FeedResult(fallback, true, contextLabel(packageName, offline = true))
         }
         return withContext(Dispatchers.IO) {
             try {
@@ -70,14 +74,23 @@ class RecommendationRepository(context: Context) {
                     difficulty = difficulty,
                     limit = limit,
                 )
-                if (response.recommendations.isNotEmpty()) {
-                    FeedResult(response.recommendations, false, response.context)
+                val items = response.recommendations.filterNot { it.id in dismissed }
+                if (items.isNotEmpty()) {
+                    FeedResult(items.take(limit), false, contextLabel(packageName, offline = false, apiContext = response.context))
                 } else {
-                    FeedResult(fallback, true, "offline")
+                    FeedResult(fallback, true, contextLabel(packageName, offline = true))
                 }
-            } catch (t: Throwable) {
-                FeedResult(fallback, true, "offline")
+            } catch (_: Throwable) {
+                FeedResult(fallback, true, contextLabel(packageName, offline = true))
             }
+        }
+    }
+
+    private fun contextLabel(packageName: String, offline: Boolean, apiContext: String = ""): String {
+        val app = Preferences.contextLabel(packageName)
+        return when {
+            packageName.isBlank() -> if (offline) "offline" else "personalized"
+            else -> app
         }
     }
 }

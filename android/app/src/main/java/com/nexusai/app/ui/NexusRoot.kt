@@ -235,8 +235,24 @@ fun NexusRoot() {
                 }
             }
         } else {
+            if (feedItems.isEmpty()) {
+                item {
+                    Text("No picks for this filter. Try All difficulty or more domains.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             items(feedItems, key = { it.id }) { item ->
-                RecommendationCard(item) { PermissionUtils.openUrl(context, item.url) }
+                RecommendationCard(
+                    item = item,
+                    reason = if (offline) "Free offline pick" else "Matched to your selected domains",
+                    onOpen = { PermissionUtils.openUrl(context, item.url) },
+                    onHide = {
+                        prefs.dismiss(item.id)
+                        feedItems = feedItems.filterNot { it.id == item.id }
+                    },
+                )
+            }
+            item {
+                TextButton(onClick = { prefs.resetDismissed(); refreshKey++ }) { Text("Reset hidden picks") }
             }
         }
 
@@ -324,7 +340,12 @@ private fun Header() {
 }
 
 @Composable
-private fun RecommendationCard(item: Recommendation, onOpen: () -> Unit) {
+private fun RecommendationCard(
+    item: Recommendation,
+    reason: String,
+    onOpen: () -> Unit,
+    onHide: () -> Unit,
+) {
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
@@ -337,10 +358,15 @@ private fun RecommendationCard(item: Recommendation, onOpen: () -> Unit) {
             Text(item.title, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             Spacer(Modifier.height(4.dp))
             Text(item.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(6.dp))
+            Text(reason, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Button(onClick = onOpen, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) {
                     Text("Open", fontSize = 12.sp)
+                }
+                OutlinedButton(onClick = onHide, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
+                    Text("Hide", fontSize = 12.sp)
                 }
                 Text(item.subdomain, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

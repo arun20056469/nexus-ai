@@ -1,4 +1,4 @@
-package com.nexusai.app.service
+﻿package com.nexusai.app.service
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -236,7 +236,7 @@ class AssistantService : Service() {
         }
 
         val close = TextView(this).apply {
-            text = "  ✕  "
+            text = "  X  "
             setTextColor(Color.parseColor("#4F7CFF"))
             textSize = 16f
             setOnClickListener { hidePanel() }

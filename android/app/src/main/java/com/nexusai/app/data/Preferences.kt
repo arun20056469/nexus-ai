@@ -1,4 +1,4 @@
-package com.nexusai.app.data
+﻿package com.nexusai.app.data
 
 import android.content.Context
 
@@ -30,12 +30,27 @@ class Preferences(context: Context) {
             prefs.edit().putStringSet(KEY_PACKAGES, value).apply()
         }
 
+    var dismissedIds: Set<String>
+        get() = prefs.getStringSet(KEY_DISMISSED, emptySet())?.toSet() ?: emptySet()
+        set(value) {
+            prefs.edit().putStringSet(KEY_DISMISSED, value).apply()
+        }
+
+    fun dismiss(id: String) {
+        dismissedIds = dismissedIds + id
+    }
+
+    fun resetDismissed() {
+        dismissedIds = emptySet()
+    }
+
     companion object {
         private const val NAME = "nexus_prefs"
         private const val KEY_API = "api_base_url"
         private const val KEY_DOMAINS = "selected_domains"
         private const val KEY_PACKAGES = "enabled_packages"
         private const val KEY_DIFFICULTY = "difficulty"
+        private const val KEY_DISMISSED = "dismissed_ids"
 
         const val DEFAULT_BASE_URL = ""
 
@@ -62,5 +77,17 @@ class Preferences(context: Context) {
         )
 
         val DEFAULT_PACKAGES: Set<String> = PACKAGE_LABELS.keys
+
+        fun contextLabel(packageName: String): String = when {
+            packageName.contains("instagram") -> "Instagram"
+            packageName.contains("youtube") -> "YouTube"
+            packageName.contains("chrome") -> "Chrome"
+            packageName.contains("whatsapp") -> "WhatsApp"
+            packageName.contains("linkedin") -> "LinkedIn"
+            packageName.contains("reddit") -> "Reddit"
+            packageName.contains("github") -> "GitHub"
+            packageName.isBlank() -> "your feed"
+            else -> packageName.substringAfterLast('.')
+        }
     }
 }
