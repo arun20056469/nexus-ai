@@ -52,21 +52,26 @@ class RecommendationRepository(context: Context) {
         domains: List<String>,
         difficulty: String,
         limit: Int = 10,
-    ): FeedResult = withContext(Dispatchers.IO) {
-        try {
-            val response = api().recommendations(
-                packageName = packageName,
-                domains = domains.joinToString(","),
-                difficulty = difficulty,
-                limit = limit,
-            )
-            if (response.recommendations.isNotEmpty()) {
-                FeedResult(response.recommendations, false, response.context)
-            } else {
+    ): FeedResult {
+        if (prefs.apiBaseUrl.isBlank()) {
+            return FeedResult(SampleData.forPackage(packageName), true, "offline")
+        }
+        return withContext(Dispatchers.IO) {
+            try {
+                val response = api().recommendations(
+                    packageName = packageName,
+                    domains = domains.joinToString(","),
+                    difficulty = difficulty,
+                    limit = limit,
+                )
+                if (response.recommendations.isNotEmpty()) {
+                    FeedResult(response.recommendations, false, response.context)
+                } else {
+                    FeedResult(SampleData.forPackage(packageName), true, "offline")
+                }
+            } catch (t: Throwable) {
                 FeedResult(SampleData.forPackage(packageName), true, "offline")
             }
-        } catch (t: Throwable) {
-            FeedResult(SampleData.forPackage(packageName), true, "offline")
         }
     }
 }

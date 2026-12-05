@@ -260,7 +260,9 @@ private fun DashboardScreen(
         OutlinedTextField(
             value = apiUrl,
             onValueChange = { apiUrl = it },
-            label = { Text("Base URL") },
+            label = { Text("Base URL (optional)") },
+            placeholder = { Text("https://your-service.onrender.com/") },
+            supportingText = { Text("Leave empty to use bundled offline picks") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
