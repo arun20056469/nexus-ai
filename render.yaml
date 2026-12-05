@@ -1,11 +1,12 @@
 services:
   - type: web
     name: nexus-ai-api
-    env: docker
+    runtime: docker
     plan: free
     region: oregon
     rootDir: backend
     dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /health
     autoDeploy: true
     envVars:
