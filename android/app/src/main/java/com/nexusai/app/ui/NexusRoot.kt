@@ -29,6 +29,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -228,6 +229,36 @@ fun NexusRoot() {
             }
         }
 
+        item {
+            val saved = prefs.savedLinks.toList().sortedDescending()
+            if (saved.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text("Saved / Shared to NEXUS", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(6.dp))
+                saved.take(8).forEach { entry ->
+                    val parts = entry.split("|||", limit = 2)
+                    val title = parts.getOrNull(0).orEmpty()
+                    val link = parts.getOrNull(1).orEmpty()
+                    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 2)
+                                Text(link, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            }
+                            TextButton(onClick = { PermissionUtils.openUrl(context, link) }) { Text("Open") }
+                            TextButton(onClick = { prefs.removeSavedLink(entry); refreshKey++ }) { Text("X") }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+                HorizontalDivider()
+            }
+        }
+
         if (loading) {
             item {
                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -245,6 +276,10 @@ fun NexusRoot() {
                     item = item,
                     reason = if (offline) "Free offline pick" else "Matched to your selected domains",
                     onOpen = { PermissionUtils.openUrl(context, item.url) },
+                    onSave = {
+                        prefs.saveLink(item.title, item.url)
+                        refreshKey++
+                    },
                     onHide = {
                         prefs.dismiss(item.id)
                         feedItems = feedItems.filterNot { it.id == item.id }
@@ -344,6 +379,7 @@ private fun RecommendationCard(
     item: Recommendation,
     reason: String,
     onOpen: () -> Unit,
+    onSave: () -> Unit,
     onHide: () -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
@@ -362,14 +398,17 @@ private fun RecommendationCard(
             Text(reason, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Button(onClick = onOpen, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) {
+                Button(onClick = onOpen, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
                     Text("Open", fontSize = 12.sp)
                 }
-                OutlinedButton(onClick = onHide, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
+                OutlinedButton(onClick = onSave, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
+                    Text("Save", fontSize = 12.sp)
+                }
+                TextButton(onClick = onHide, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
                     Text("Hide", fontSize = 12.sp)
                 }
-                Text(item.subdomain, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Text(item.subdomain, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

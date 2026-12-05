@@ -5,7 +5,7 @@ AI, software engineering, semiconductors, cybersecurity, data engineering and
 embedded systems.
 
 **Repository:** https://github.com/arun20056469/nexus-ai
-**Download APK (latest v0.3.0):** https://github.com/arun20056469/nexus-ai/releases/tag/v0.3.0
+**Download APK (latest v0.4.0):** https://github.com/arun20056469/nexus-ai/releases/tag/v0.4.0
 **One-click backend deploy (free):** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arun20056469/nexus-ai)
 
 It runs **alongside** your apps (Instagram, YouTube, Chrome, WhatsApp, LinkedIn,

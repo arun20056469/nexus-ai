@@ -44,6 +44,23 @@ class Preferences(context: Context) {
         dismissedIds = emptySet()
     }
 
+    var savedLinks: Set<String>
+        get() = prefs.getStringSet(KEY_SAVED, emptySet())?.toSet() ?: emptySet()
+        set(value) {
+            prefs.edit().putStringSet(KEY_SAVED, value).apply()
+        }
+
+    fun saveLink(title: String, url: String) {
+        val cleanUrl = url.trim()
+        if (cleanUrl.isBlank()) return
+        val cleanTitle = title.trim().ifBlank { cleanUrl }
+        savedLinks = savedLinks + (cleanTitle + "|||" + cleanUrl)
+    }
+
+    fun removeSavedLink(entry: String) {
+        savedLinks = savedLinks - entry
+    }
+
     companion object {
         private const val NAME = "nexus_prefs"
         private const val KEY_API = "api_base_url"
@@ -51,6 +68,7 @@ class Preferences(context: Context) {
         private const val KEY_PACKAGES = "enabled_packages"
         private const val KEY_DIFFICULTY = "difficulty"
         private const val KEY_DISMISSED = "dismissed_ids"
+        private const val KEY_SAVED = "saved_links"
 
         const val DEFAULT_BASE_URL = ""
 
@@ -62,9 +80,10 @@ class Preferences(context: Context) {
             "Data Engineering",
             "Embedded Systems",
             "Cloud & DevOps",
+            "Tech History",
         )
 
-        val DEFAULT_DOMAINS = setOf("AI", "Software Engineering", "Semiconductor")
+        val DEFAULT_DOMAINS = setOf("AI", "Software Engineering", "Semiconductor", "Tech History")
 
         val PACKAGE_LABELS = linkedMapOf(
             "com.instagram.android" to "Instagram",
