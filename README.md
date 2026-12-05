@@ -4,6 +4,10 @@ NEXUS AI turns your Android phone into a personal technical discovery layer for
 AI, software engineering, semiconductors, cybersecurity, data engineering and
 embedded systems.
 
+**Repository:** https://github.com/arun20056469/nexus-ai
+**Download APK:** https://github.com/arun20056469/nexus-ai/releases/tag/v0.1.0
+**One-click backend deploy (free):** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arun20056469/nexus-ai)
+
 It runs **alongside** your apps (Instagram, YouTube, Chrome, WhatsApp, LinkedIn,
 Reddit, GitHub and more) as an independent assistant:
 
@@ -35,7 +39,7 @@ metadata-only (`UsageStatsManager`), and no screen scraping is used.
 | Diversity | MMR |
 | Feedback loop | Updates interest weights |
 | Knowledge library | Save/list content |
-| GitHub Actions | Builds APK + publishes release on tags |
+| CI templates | Ready in `ci/` (enable with GitHub `workflow` scope) |
 
 ---
 
@@ -115,12 +119,15 @@ APK output:
 android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Or let GitHub Actions build it:
+Or enable the GitHub Actions workflow (requires the `workflow` token scope):
 
-1. Push to `main`.
-2. Open **Actions → Build Android APK**.
-3. Download the `nexus-ai-debug-apk` artifact.
-4. To publish a release, push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+1. Run `gh auth refresh -s workflow`.
+2. Copy the templates: `mkdir -p .github/workflows && cp ci/android.yml ci/backend.yml .github/workflows/`.
+3. Commit and push.
+4. Open **Actions → Build Android APK** and download the artifact.
+5. To publish a release, push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+
+See [`ci/README.md`](ci/README.md) for details.
 
 ---
 

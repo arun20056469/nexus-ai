@@ -37,7 +37,7 @@ class Preferences(context: Context) {
         private const val KEY_PACKAGES = "enabled_packages"
         private const val KEY_DIFFICULTY = "difficulty"
 
-        const val DEFAULT_BASE_URL = "https://nexus-ai-api.onrender.com/"
+        const val DEFAULT_BASE_URL = "https://your-nexus-api.onrender.com/"
 
         val DOMAINS = listOf(
             "AI",

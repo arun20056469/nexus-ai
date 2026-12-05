@@ -385,7 +385,10 @@ class AssistantService : Service() {
 
     private fun pollForeground() {
         val packageName = detector.foregroundPackage() ?: return
-        if (packageName == this.packageName) return
+        if (packageName == this.packageName) {
+            bubble?.visibility = View.GONE
+            return
+        }
         if (packageName == lastPackage) return
 
         lastPackage = packageName
