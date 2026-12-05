@@ -135,7 +135,8 @@ See [`ci/README.md`](ci/README.md) for details.
 
 1. Download `app-debug.apk` to the phone (or use `adb install -r app-debug.apk`).
 2. Open the APK and allow installation from your browser/Files app.
-3. Launch **NEXUS AI** and complete onboarding.
+3. If Samsung blocks the install, open **Settings → Security and privacy → Auto Blocker** and turn it off temporarily (re-enable after installing).
+4. Launch **NEXUS AI** and complete onboarding.
 
 ### Required Samsung A55 settings
 

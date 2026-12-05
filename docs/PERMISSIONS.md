@@ -25,6 +25,7 @@ required at install time.
   adb install -r app-debug.apk
   ```
 - If prompted, allow **Install unknown apps** for the Files/browser app.
+- If One UI blocks the install, open **Settings → Security and privacy → Auto Blocker** and turn it off temporarily. Re-enable it after installation if you want.
 
 ### 2. Usage access
 
