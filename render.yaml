@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nexus-ai-api
+    env: docker
+    plan: free
+    region: oregon
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DEFAULT_USER
+        value: local
+      - key: ALLOWED_ORIGINS
+        value: "*"

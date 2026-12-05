@@ -1,0 +1,9 @@
+* text=auto
+*.kt text
+*.kts text
+*.py text
+*.md text
+*.xml text
+*.json text
+*.jar binary
+gradlew text eol=lf

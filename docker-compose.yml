@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./backend
+    container_name: nexus-ai-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/nexus.db
+      DEFAULT_USER: local
+    volumes:
+      - nexus_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  nexus_data:
