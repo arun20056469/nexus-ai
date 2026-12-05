@@ -5,7 +5,7 @@ AI, software engineering, semiconductors, cybersecurity, data engineering and
 embedded systems.
 
 **Repository:** https://github.com/arun20056469/nexus-ai
-**Download APK:** https://github.com/arun20056469/nexus-ai/releases/tag/v0.1.0
+**Download APK (latest v0.2.0):** https://github.com/arun20056469/nexus-ai/releases/tag/v0.2.0
 **One-click backend deploy (free):** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arun20056469/nexus-ai)
 
 It runs **alongside** your apps (Instagram, YouTube, Chrome, WhatsApp, LinkedIn,
@@ -22,16 +22,17 @@ metadata-only (`UsageStatsManager`), and no screen scraping is used.
 
 ---
 
-## What works in v0.1 (verified)
+## What works in v0.2 (verified)
 
 | Component | Status |
 |-----------|--------|
 | Android app (Kotlin + Jetpack Compose) | Builds to a debug APK |
-| Foreground app detection | `UsageStatsManager` |
+| In-app technical feed on launch | Shows picks immediately (no setup required) |
+| Foreground app detection | `UsageStatsManager` (metadata only) |
 | Floating overlay bubble + panel | `TYPE_APPLICATION_OVERLAY` |
-| Per-app enable/disable profiles | Yes |
-| Domain selection | 7 technical domains |
-| Offline curated recommendations | 10 bundled items |
+| Per-app enable/disable profiles | Instagram, YouTube, Chrome, WhatsApp, LinkedIn, Reddit, GitHub |
+| Domain + difficulty filters | 7 domains, Beginner/Intermediate/Advanced/All |
+| Offline curated recommendations | 35+ bundled free resources (beginner to advanced) |
 | FastAPI backend | Running and tested |
 | Seed dataset | 200 curated technical resources |
 | Hybrid retrieval | BM25 + hashed semantic embeddings |

@@ -1,4 +1,4 @@
-package com.nexusai.app.data
+﻿package com.nexusai.app.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
@@ -53,8 +53,14 @@ class RecommendationRepository(context: Context) {
         difficulty: String,
         limit: Int = 10,
     ): FeedResult {
+        val fallback = SampleData.recommend(
+            packageName = packageName,
+            domains = domains,
+            difficulty = difficulty,
+            limit = limit,
+        )
         if (prefs.apiBaseUrl.isBlank()) {
-            return FeedResult(SampleData.forPackage(packageName), true, "offline")
+            return FeedResult(fallback, true, "offline")
         }
         return withContext(Dispatchers.IO) {
             try {
@@ -67,10 +73,10 @@ class RecommendationRepository(context: Context) {
                 if (response.recommendations.isNotEmpty()) {
                     FeedResult(response.recommendations, false, response.context)
                 } else {
-                    FeedResult(SampleData.forPackage(packageName), true, "offline")
+                    FeedResult(fallback, true, "offline")
                 }
             } catch (t: Throwable) {
-                FeedResult(SampleData.forPackage(packageName), true, "offline")
+                FeedResult(fallback, true, "offline")
             }
         }
     }

@@ -311,7 +311,7 @@ class AssistantService : Service() {
                 packageName = packageName ?: "",
                 domains = prefs.selectedDomains.toList(),
                 difficulty = prefs.difficulty,
-                limit = 8,
+                limit = 10,
             )
             renderItems(result.items, result.offline, packageName)
         }
@@ -325,8 +325,8 @@ class AssistantService : Service() {
         val body = panelBody ?: return
         val label = packageName?.let { Preferences.PACKAGE_LABELS[it] ?: it }
         panelSubtitle?.text = when {
-            offline -> "Offline picks" + (label?.let { " · $it" } ?: "")
-            label != null -> "Context: $label"
+            label != null -> "Technical picks while using $label"
+            offline -> "Free offline technical picks"
             else -> "Personalized technical picks"
         }
 
@@ -438,6 +438,6 @@ class AssistantService : Service() {
     companion object {
         private const val CHANNEL_ID = "nexus_assistant"
         private const val NOTIFICATION_ID = 1001
-        private const val POLL_INTERVAL_MS = 20_000L
+        private const val POLL_INTERVAL_MS = 6_000L
     }
 }
